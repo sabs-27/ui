@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com https://accounts.google.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://api.gradstudio.org https://accounts.google.com https://www.googleapis.com; frame-src 'self' https://api.gradstudio.org https://accounts.google.com; frame-ancestors *;">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>GradStudio</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=3">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=3">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
+
+    <!-- Preconnect to font origins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Combined Google Fonts (single request instead of two) -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"></noscript>
+
+    <!-- FontAwesome - async loaded -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha384-iw3OoTErCYJJB9mCa8LNS2hbsQ7M3C0EpIsO/H5+EGAkPGc6rk+V8i04oW/K5xq0" crossorigin="anonymous"></noscript>
+
+    <!-- Main stylesheet - render-blocking to prevent FOUC -->
+    <link rel="stylesheet" href="styles.v20260218c.css">
+
+    <!-- Critical CSS inline for instant first paint -->
+    <style>
+        /* * GLOBAL RESET & VARIABLES */
+        :root {
+            /* Color Palette - Dark Theme */
+            --bg-body: #000000;
+            --bg-sidebar: #1a1a1a;
+            --bg-surface: #1a1a1a;
+            --bg-hover: #2a2a2a;
+
+            --text-primary: #ffffff;
+            --text-secondary: #e5e5e5;
+            --text-muted: #a0a0a0;
+
+            --border-color: #e2e8f0;
+            /* Slate 200 */
+            --border-focus: #cbd5e1;
+            /* Slate 300 */
+
+            --primary-color: #4f46e5;
+            /* Indigo 600 */
+
+            /* Course Specific Tokens (Updated to Light Navy Blue Theme) */
+            --course-selected-bg: #eef3fb;
+            --course-selected-border: #c7d6f3;
+            --course-accent: #2f5fd7;
+            --course-hover-bg: #f3f6fd;
+            --course-badge-bg: #f3f4f6;
+            --course-badge-text: #111827;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 14px;
+
+            --spacing-sm: 12px;
+            --spacing-md: 20px;
+            --spacing-lg: 32px;
+
+            /* Glassmorphism Tokens */
+            /* White Glass (Cards, Panels) */
+            --glass-white-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.88));
+            --glass-white-border: 1px solid rgba(255, 255, 255, 0.35);
+            --glass-white-blur: blur(14px);
+
+            /* Deep Navy Glass (Sidebar Variables) */
+            --sidebar-glass-border: 1px solid rgba(148, 163, 184, 0.15);
+            /* Slate-ish border, not bright white */
+            --sidebar-glass-shadow: 0 18px 45px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            --sidebar-glass-blur: blur(22px) saturate(110%) contrast(100%);
+            /* Reduced saturation to avoid color boost */
+
+            /* Card Glass Tokens */
+            --card-glass-blur: blur(16px) saturate(155%) contrast(120%);
+            --card-glass-border: 1px solid rgba(255, 255, 255, 0.28);
+            --card-glass-shadow: 0 10px 24px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            /* Theme System Variables - Apply to Dark UI Areas Only */
+            /* Default Theme: Navy (Current) */
+            --sidebar-bg: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(10, 20, 40, 0.92) 100%);
+            --header-bg: #1e3a5f;
+            --bottom-bar-bg: #1e3a5f;
+            --accent-color: #38bdf8;
+            --text-on-dark: rgba(255, 255, 255, 0.88);
+        }
+
+        /* Theme 2: Clean Blue - LIGHT THEME */
+        body[data-theme="facebook"] {
+            --sidebar-bg: #0866FF;
+            --header-bg: #0866FF;
+            --bottom-bar-bg: #FFFFFF;
+            --accent-color: #0654D3;
+            --text-on-dark: #1C1E21;
+
+            /* Facebook-specific colors */
+            --fb-primary: #0866FF;
+            --fb-primary-dark: #0654D3;
+            --fb-primary-soft: #E7F0FF;
+            --fb-bg-main: #F5F6F7;
+            --fb-bg-panel: #FFFFFF;
+            --fb-border: #DADDE1;
+            --fb-text-primary: #1C1E21;
+            --fb-text-secondary: #65676B;
+            --fb-hover: #F0F2F5;
+        }
+
+        /* Theme 3: Cloudflare Dark */
+        body[data-theme="cloudflare"] {
+            --sidebar-bg: linear-gradient(180deg, rgba(21, 30, 48, 0.95) 0%, rgba(15, 23, 42, 0.92) 100%);
+            --header-bg: #1a2332;
+            --bottom-bar-bg: #1a2332;
+            --accent-color: #f6821f;
+            --text-on-dark: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Theme 4: Sky Light - LIGHT CONSOLE */
+        body[data-theme="azure"] {
+            --sidebar-bg: linear-gradient(180deg, rgba(240, 244, 248, 0.98) 0%, rgba(230, 237, 243, 0.95) 100%);
+            --header-bg: #e8eff5;
+            --bottom-bar-bg: #e8eff5;
+            --accent-color: #0078d4;
+            --text-on-dark: rgba(50, 49, 48, 0.95);
+        }
+
+        /* Theme 5: Soft Red - LIGHT THEME */
+        body[data-theme="airbnb"] {
+            --sidebar-bg: #FF385C;
+            --header-bg: #FF385C;
+            --bottom-bar-bg: #FFFFFF;
+            --accent-color: #E31C5F;
+            --text-on-dark: #222222;
+
+            /* Airbnb-specific colors */
+            --ab-primary: #FF385C;
+            --ab-primary-dark: #E31C5F;
+            --ab-primary-soft: #FFECEF;
+            --ab-bg-main: #F7F7F7;
+            --ab-bg-panel: #FFFFFF;
+            --ab-border: #DDDDDD;
+            --ab-text-primary: #222222;
+            --ab-text-secondary: #717171;
+            --ab-hover: #F7F7F7;
+        }
+
+        /* Theme 6: Neon Green - DARK THEME */
+        body[data-theme="nvidia"] {
+            --sidebar-bg: #0F1311;
+            --header-bg: #0B0F0C;
+            --bottom-bar-bg: #0F1311;
+            --accent-color: #76B900;
+            --text-on-dark: #E6EAE6;
+
+            /* NVIDIA-specific colors */
+            --nv-primary: #76B900;
+            --nv-primary-hover: #8EDC00;
+            --nv-primary-soft: rgba(118, 185, 0, 0.18);
+            --nv-bg-main: #0B0F0C;
+            --nv-bg-panel: #111614;
+            --nv-bg-elevated: #161B18;
+            --nv-border: rgba(255, 255, 255, 0.08);
+            --nv-text-primary: #E6EAE6;
+            --nv-text-secondary: #9FA6A0;
+            --nv-text-muted: #6E756F;
+        }
+
+        /* Theme 7: Vibrant Gradient - LIGHT THEME */
+        body[data-theme="instagram"] {
+            --sidebar-bg: linear-gradient(45deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+            --header-bg: #FFFFFF;
+            --bottom-bar-bg: #FFFFFF;
+            --accent-color: #E1306C;
+            --text-on-dark: #FFFFFF;
+            --ig-gradient: linear-gradient(45deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+        }
+
+
+
+        /* Clean Blue Theme - Complete Light Theme Overrides */
+
+        /* Sidebar - Clean Blue Background */
+        body[data-theme="facebook"] .sidebar {
+            background: #0866FF !important;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        body[data-theme="facebook"] .sidebar-item {
+            color: #FFFFFF;
+        }
+
+        body[data-theme="facebook"] .sidebar-item:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #FFFFFF;
+        }
+
+        body[data-theme="facebook"] .sidebar-item.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #FFFFFF;
+            border-left: 2px solid #FFFFFF;
+        }
+
+        body[data-theme="facebook"] .sidebar-header {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        body[data-theme="facebook"] .sidebar-search-box {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        body[data-theme="facebook"] .sidebar-search-box input {
+            color: #FFFFFF;
+        }
+
+        body[data-theme="facebook"] .sidebar-search-box input::placeholder {
+            color: #E4E6EB;
+        }
+
+        body[data-theme="facebook"] .sidebar-search-box i,
+        body[data-theme="facebook"] .sidebar-search-box svg {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Headers - Facebook Blue Background with White Text */
+        body[data-theme="facebook"] .course-header {
+            background: #0866FF !important;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        body[data-theme="facebook"] .course-title {
+            color: #FFFFFF;
+        }
+
+        body[data-theme="facebook"] .course-logo {
+            color: #FFFFFF;
+        }
+
+        /* Section Headers - Darker Blue Text for Better Contrast */
+
+
+        /* Chapter Items - White Background */
+        body[data-theme="facebook"] .chapter-item {
+            background: #FFFFFF;
+            border: 1px solid #DADDE1;
+        }
+
+        body[data-theme="facebook"] .chapter-item:hover {
+            background: #F0F2F5;
+        }
+
+        body[data-theme="facebook"] .chapter-item.selected {
+            background: #E7F0FF;
+            border: 1px solid #0654D3;
+        }
+
+        body[data-theme="facebook"] .chapter-badge {
+            background: #E7F0FF;
+            color: #0654D3;
+        }
+
+        body[data-theme="facebook"] .chapter-item.selected .chapter-badge {
+            background: #0654D3;
+            color: #FFFFFF;
+        }
+
+        body[data-theme="facebook"] .chapter-title {
+            color: #1C1E21;
+        }
+
+        /* Bottom Bar - White Background with Blue Text */
+
+
+        body[data-theme="facebook"] .icon-btn {
+            background: #FFFFFF;
+            border: 1px solid #DADDE1;
+            color: #65676B;
+        }
+
+        body[data-theme="facebook"] .icon-btn:hover {
+            background: #F0F2F5;
+            color: #0654D3;
+        }
+
+        /* Theme Picker Button */
+        body[data-theme="facebook"] .theme-picker-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #FFFFFF;
+        }
+
+        body[data-theme="facebook"] .theme-picker-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: #FFFFFF;
+        }
+
+        /* Chapter Sidebar Background */
+        body[data-theme="facebook"] .chapter-sidebar {
+            background: #F5F6F7;
+        }
+
+        /* Sky Light Theme Overrides */
+        body[data-theme="azure"] .sidebar-item,
+        body[data-theme="azure"] .sidebar-item {
+            color: var(--text-on-dark);
+        }
+
+        body[data-theme="azure"] .sidebar-item:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+            color: var(--accent-color);
+        }
+
+        body[data-theme="azure"] .sidebar-item.active {
+            background-color: rgba(9, 105, 218, 0.1);
+            color: var(--accent-color);
+            border-left: 2px solid var(--accent-color);
+        }
+
+        body[data-theme="azure"] .sidebar-header {
+            color: var(--text-on-dark);
+        }
+
+        body[data-theme="azure"] .sidebar-search-box {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(0, 0, 0, 0.15);
+        }
+
+        body[data-theme="azure"] .sidebar-search-box input {
+            color: var(--text-on-dark);
+        }
+
+        body[data-theme="azure"] .sidebar-search-box input::placeholder {
+            color: rgba(0, 0, 0, 0.4);
+        }
+
+        body[data-theme="azure"] .course-title {
+            color: var(--text-on-dark);
+        }
+
+        body[data-theme="azure"] .course-logo {
+            color: var(--text-on-dark);
+        }
+
+        body[data-theme="azure"] .action-center {
+            color: var(--text-on-dark);
+        }
+
+
+
+        body[data-theme="azure"] .theme-picker-btn {
+            background: rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            color: var(--text-on-dark);
+        }
+
+        body[data-theme="azure"] .theme-picker-btn:hover {
+            background: rgba(0, 0, 0, 0.12);
+            border-color: var(--accent-color);
+        }
+
+        body[data-theme="azure"] .sidebar-expand-btn {
+            background: rgba(0, 0, 0, 0.06);
+            border: 1px dashed rgba(0, 0, 0, 0.2);
+            color: var(--text-on-dark);
+        }
+
+        body[data-theme="azure"] .sidebar-expand-btn:hover {
+            background: rgba(0, 0, 0, 0.12);
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        /* Soft Red Theme - Complete Light Theme Overrides */
+
+        /* Sidebar - Soft Red Background */
+        body[data-theme="airbnb"] .sidebar,
+        body[data-theme="airbnb2"] .sidebar {
+            background: #FF385C !important;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        body[data-theme="airbnb"] .sidebar-item,
+        body[data-theme="airbnb2"] .sidebar-item {
+            color: #FFFFFF;
+        }
+
+        body[data-theme="airbnb"] .sidebar-item:hover,
+        body[data-theme="airbnb2"] .sidebar-item:hover {
+            background-color: rgba(255, 255, 255, 0.18);
+            color: #FFFFFF;
+        }
+
+        body[data-theme="airbnb"] .sidebar-item.active,
+        body[data-theme="airbnb2"] .sidebar-item.active {
+            background-color: rgba(255, 255, 255, 0.18);
+            color: #FFFFFF;
+            border-left: 2px solid #FFFFFF;
+        }
+
+        body[data-theme="airbnb"] .sidebar-header,
+        body[data-theme="airbnb2"] .sidebar-header {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        body[data-theme="airbnb"] .sidebar-search-box,
+        body[data-theme="airbnb2"] .sidebar-search-box {
+            background: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        body[data-theme="airbnb"] .sidebar-search-box input,
+        body[data-theme="airbnb2"] .sidebar-search-box input {
+            color: #FFFFFF;
+        }
+
+        body[data-theme="airbnb"] .sidebar-search-box input::placeholder,
+        body[data-theme="airbnb2"] .sidebar-search-box input::placeholder {
+            color: #FFECEF;
+        }
+
+        body[data-theme="airbnb"] .sidebar-search-box i,
+        body[data-theme="airbnb"] .sidebar-search-box svg,
+        body[data-theme="airbnb2"] .sidebar-search-box i,
+        body[data-theme="airbnb2"] .sidebar-search-box svg {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Headers - Airbnb Red Background with White Text */
+        body[data-theme="airbnb"] .course-header,
+        body[data-theme="airbnb2"] .course-header {
+            background: #FF385C !important;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        body[data-theme="airbnb"] .course-title,
+        body[data-theme="airbnb2"] .course-title {
+            color: #FFFFFF;
+        }
+
+        body[data-theme="airbnb"] .course-logo,
+        body[data-theme="airbnb2"] .course-logo {
+            color: #FFFFFF;
+        }
+
+        /* Section Headers - Red Text Labels */
+
+
+        /* Chapter Items - White Background */
+        body[data-theme="airbnb"] .chapter-item,
+        body[data-theme="airbnb2"] .chapter-item {
+            background: #FFFFFF;
+            border: 1px solid #DDDDDD;
+            border-radius: 12px;
+        }
+
+        body[data-theme="airbnb"] .chapter-item:hover,
+        body[data-theme="airbnb2"] .chapter-item:hover {
+            background: #F7F7F7;
+        }
+
+        body[data-theme="airbnb"] .chapter-item.selected,
+        body[data-theme="airbnb2"] .chapter-item.selected {
+            background: #FFECEF;
+            border: 1px solid #E31C5F;
+        }
+
+        body[data-theme="airbnb"] .chapter-badge,
+        body[data-theme="airbnb2"] .chapter-badge {
+            background: #FFECEF;
+            color: #E31C5F;
+        }
+
+        body[data-theme="airbnb"] .chapter-item.selected .chapter-badge,
+        body[data-theme="airbnb2"] .chapter-item.selected .chapter-badge {
+            background: #E31C5F;
+            color: #FFFFFF;
+        }
+
+        body[data-theme="airbnb"] .chapter-title,
+        body[data-theme="airbnb2"] .chapter-title {
+            color: #222222;
+        }
+
+        /* Bottom Bar - White Background with Red Text */
+
+
+        body[data-theme="airbnb"] .icon-btn,
+        body[data-theme="airbnb2"] .icon-btn {
+            background: #FFFFFF;
+            border: 1px solid #DDDDDD;
+            color: #717171;
+        }
+
+        body[data-theme="airbnb"] .icon-btn:hover,
+        body[data-theme="airbnb2"] .icon-btn:hover {
+            background: #F7F7F7;
+            color: #E31C5F;
+        }
+
+        /* Theme Picker Button */
+        body[data-theme="airbnb"] .theme-picker-btn,
+        body[data-theme="airbnb2"] .theme-picker-btn {
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #FFFFFF;
+        }
+
+        body[data-theme="airbnb"] .theme-picker-btn:hover,
+        body[data-theme="airbnb2"] .theme-picker-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+            border-color: #FFFFFF;
+        }
+
+        /* Chapter Sidebar Background */
+        body[data-theme="airbnb"] .chapter-sidebar {
+            background: #F7F7F7;
+        }
+
+        /* Neon Green Theme - Complete Dark Theme Overrides */
+
+        /* Sidebar - Dark Graphite Background */
+        body[data-theme="nvidia"] .sidebar {
+            background: #0F1311 !important;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        body[data-theme="nvidia"] .sidebar-item {
+            color: #E6EAE6;
+        }
+
+        body[data-theme="nvidia"] .sidebar-item:hover {
+            background-color: rgba(118, 185, 0, 0.10);
+            color: #E6EAE6;
+        }
+
+        body[data-theme="nvidia"] .sidebar-item.active {
+            background-color: rgba(118, 185, 0, 0.18);
+            color: #76B900;
+            border-left: 2px solid #76B900;
+        }
+
+        body[data-theme="nvidia"] .sidebar-header {
+            color: #76B900;
+        }
+
+        body[data-theme="nvidia"] .sidebar-search-box {
+            background: #111614;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        body[data-theme="nvidia"] .sidebar-search-box input {
+            color: #E6EAE6;
+        }
+
+        body[data-theme="nvidia"] .sidebar-search-box input::placeholder {
+            color: #6E756F;
+        }
+
+        body[data-theme="nvidia"] .sidebar-search-box i,
+        body[data-theme="nvidia"] .sidebar-search-box svg {
+            color: #9FA6A0;
+        }
+
+        /* Headers - Dark Background with Green Text */
+        body[data-theme="nvidia"] .course-header {
+            background: #0B0F0C !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        body[data-theme="nvidia"] .course-title {
+            color: #76B900;
+        }
+
+        body[data-theme="nvidia"] .course-logo {
+            color: #76B900;
+        }
+
+        /* Section Headers - Green Text Labels */
+
+
+        /* Chapter Items - Dark Background */
+        body[data-theme="nvidia"] .chapter-item {
+            background: #111614;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+        }
+
+        body[data-theme="nvidia"] .chapter-item:hover {
+            background: rgba(118, 185, 0, 0.08);
+        }
+
+        body[data-theme="nvidia"] .chapter-item.selected {
+            background: #3d4a3a !important;
+            border: 1px solid #76B900 !important;
+            border-radius: 10px !important;
+        }
+
+        body[data-theme="nvidia"] .chapter-badge {
+            background: rgba(118, 185, 0, 0.18);
+            color: #76B900;
+        }
+
+        body[data-theme="nvidia"] .chapter-item.selected .chapter-badge {
+            background: #76B900 !important;
+            color: #0B0F0C !important;
+        }
+
+        body[data-theme="nvidia"] .chapter-title {
+            color: #E6EAE6;
+        }
+
+        /* NVIDIA: Selected item text should be white for contrast */
+        body[data-theme="nvidia"] .chapter-item.selected .chapter-title {
+            color: #FFFFFF !important;
+        }
+
+        /* Bottom Bar - Dark Background with Green Text */
+
+
+        body[data-theme="nvidia"] .icon-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #9FA6A0;
+        }
+
+        body[data-theme="nvidia"] .icon-btn:hover {
+            background: rgba(118, 185, 0, 0.08);
+            color: #76B900;
+        }
+
+        /* Theme Picker Button */
+        body[data-theme="nvidia"] .theme-picker-btn {
+            background: rgba(118, 185, 0, 0.10);
+            border: 1px solid rgba(118, 185, 0, 0.25);
+            color: #E6EAE6;
+        }
+
+        body[data-theme="nvidia"] .theme-picker-btn:hover {
+            background: rgba(118, 185, 0, 0.18);
+            border-color: #76B900;
+        }
+
+        /* Chapter Sidebar Background */
+        body[data-theme="nvidia"] .chapter-sidebar {
+            background: #0B0F0C;
+        }
+
+        /* Vibrant Gradient Theme Overrides */
+        body[data-theme="instagram"] .chapter-item.selected .chapter-badge {
+            background-color: var(--accent-color) !important;
+            color: #FFFFFF;
+        }
+
+        body[data-theme="instagram"] .course-header {
+            background: var(--ig-gradient) !important;
+            color: white;
+        }
+
+        body[data-theme="instagram"] .course-title,
+        body[data-theme="instagram"] .course-logo {
+            color: white;
+        }
+
+        /* Cloudflare Theme - Badge Color Fix */
+        body[data-theme="cloudflare"] .chapter-item.selected .chapter-badge {
+            background-color: var(--accent-color) !important;
+            color: #FFFFFF;
+        }
+
+        /* Navy Theme - Darker Blue Text for White Areas (Section Headers & Action Bar) */
+        body[data-theme="navy"] .chapter-section-header,
+        body[data-theme="navy"] .action-center {
+            color: #1e40af !important;
+            /* Dark Blue */
+        }
+
+        /* === FINAL GLOBAL OVERRIDES (After All Themes) === */
+        /* These override ALL theme-specific styling for clean, borderless design */
+
+        /* Remove ALL borders from ALL chapter items (both selected and unselected) */
+        body[data-theme="navy"] .chapter-item,
+        body[data-theme="facebook"] .chapter-item,
+        body[data-theme="cloudflare"] .chapter-item,
+        body[data-theme="azure"] .chapter-item,
+        body[data-theme="airbnb"] .chapter-item,
+        body[data-theme="nvidia"] .chapter-item,
+        body[data-theme="instagram"] .chapter-item,
+
+        .chapter-item {
+            border: none !important;
+            border-left: 4px solid transparent !important;
+        }
+
+        /* Extra specific: Remove ALL borders from selected items */
+        /* CRITICAL FIX: Also remove inset box-shadow (the actual source of the blue left bar) */
+        body[data-theme="navy"] .chapter-item.selected,
+        body[data-theme="facebook"] .chapter-item.selected,
+        body[data-theme="cloudflare"] .chapter-item.selected,
+        body[data-theme="azure"] .chapter-item.selected,
+        body[data-theme="airbnb"] .chapter-item.selected,
+        body[data-theme="nvidia"] .chapter-item.selected,
+        body[data-theme="instagram"] .chapter-item.selected,
+
+        .chapter-item.selected {
+            border: none !important;
+            border-left: 4px solid #6b8aff !important;
+            box-shadow: none !important;
+        }
+
+        /* Remove ALL borders and boxes from badges */
+        body[data-theme="navy"] .chapter-badge,
+        body[data-theme="facebook"] .chapter-badge,
+        body[data-theme="cloudflare"] .chapter-badge,
+        body[data-theme="azure"] .chapter-badge,
+        body[data-theme="airbnb"] .chapter-badge,
+        body[data-theme="nvidia"] .chapter-badge,
+        body[data-theme="instagram"] .chapter-badge,
+
+        .chapter-badge {
+            border: none !important;
+            box-shadow: none !important;
+            outline: none !important;
+        }
+
+        /* Line break visibility by screen size */
+        .mobile-br { display: none; }
+        .desktop-br { display: inline; }
+        .mobile-text { display: none; }
+        .desktop-text { display: inline; }
+        @media (max-width: 900px) {
+            .mobile-br { display: inline !important; }
+            .desktop-br { display: none !important; }
+            .mobile-text { display: inline !important; }
+            .desktop-text { display: none !important; }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Allow mobile scrolling */
+        @media (max-width: 900px),
+        (max-height: 600px) {
+            body {
+                height: auto;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
+                min-height: 100vh;
+            }
+        }
+
+
+
+        /* --- SCROLLBAR --- */
+        /* Hide scrollbar but keep functionality */
+        ::-webkit-scrollbar {
+            width: 0px;
+            height: 0px;
+            background: transparent;
+        }
+
+        /* Firefox */
+        * {
+            scrollbar-width: none;
+        }
+
+        /* Show thin scrollbar only on hover for chapter-sidebar */
+        .chapter-sidebar {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(128, 128, 128, 0.3) transparent;
+        }
+
+        .chapter-sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .chapter-sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chapter-sidebar::-webkit-scrollbar-thumb {
+            background: rgba(128, 128, 128, 0.3);
+            border-radius: 4px;
+        }
+
+        /* === GLOBAL CONTENT LIST OVERRIDES === */
+        /* These apply to ALL themes to ensure consistent, compact information density */
+        /* Compact layout: Keep section headers large, make content items compact */
+
+        /* Section Header - NO font-size override (preserve existing size) */
+        .chapter-section-header {
+            /* Font size intentionally not overridden - keeps existing design */
+        }
+
+        /* Content Items - comfortable spacing for scanability */
+        .chapter-item {
+            font-size: 14px !important;
+            line-height: 1.5 !important;
+            padding: 12px 12px 12px 14px !important;
+            margin-bottom: 2px !important;
+            border-left: 4px solid transparent !important;
+            margin-left: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        @keyframes spin{to{transform:rotate(360deg)}}
+
+        /* ===== SIDEBAR EXTENSION CHEVRON ===== */
+        .sidebar-ext-chevron {
+            width: 12px; height: 12px;
+            flex-shrink: 0;
+            margin-left: auto;
+            color: #666;
+            transition: color 0.15s;
+        }
+        .sidebar-item:hover .sidebar-ext-chevron { color: #f97316; }
+
+        /* ===== SIDEBAR EXTENSION FLYOUT ===== */
+        .ext-flyout {
+            position: fixed;
+            z-index: 9999;
+            background: #1a1a1a;
+            border-left: none;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            border-right: 1px solid rgba(255,255,255,0.07);
+            border-radius: 0 6px 6px 0;
+            min-width: 220px;
+            padding: 4px 0;
+            animation: flyoutIn 0.1s ease;
+        }
+        @keyframes flyoutIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+        .ext-flyout-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #ccc;
+            transition: background 0.1s, color 0.1s;
+            white-space: nowrap;
+        }
+        .ext-flyout-item:hover {
+            background: rgba(255,255,255,0.06);
+            color: #fff;
+        }
+        .ext-flyout-item i { font-size: 15px; flex-shrink: 0; color: inherit; }
+        .ext-flyout-item span { flex: 1; }
+        .ext-flyout-arrow {
+            width: 12px; height: 12px;
+            flex-shrink: 0;
+            color: #555;
+        }
+        .ext-flyout-item:hover .ext-flyout-arrow { color: #f97316; }
+
+    </style>
+
+    <!-- Non-critical CSS loaded async -->
+
+
+    <!-- Lucide Icons - deferred -->
+    <script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js" integrity="sha384-tTkFttkBclaU1cloKwOi9xk3pbao3VZxTjLNBt8iFABWDBQibbAbWpVmO28zMuxq" crossorigin="anonymous" defer></script>
+</head>
+
+<body data-theme="navy">
+
+    <div class="root-container">
+
+        <!-- MOBILE BOOKMARK BAR - lives OUTSIDE mobile-header so parent display:none doesn't hide it -->
+        <div id="mobile-bookmark-bar" class="mobile-bookmark-bar">
+            <button class="mobile-bm-btn" id="mobile-bm-bookmark-btn" onclick="window._mobileBookmarkAction && window._mobileBookmarkAction()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                <span id="mobile-bm-bookmark-label">Bookmark</span>
+            </button>
+            <button class="mobile-bm-btn" id="mobile-bm-fullscreen-btn" onclick="window._mobileFullscreenAction && window._mobileFullscreenAction()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
+                <span>Fullscreen</span>
+            </button>
+        </div>
+
+        <!-- Mobile Header (Mobile Only) -->
+        <div class="mobile-header">
+            <div class="mobile-header-left">
+                <!-- Back button (visible only in topic view) -->
+                <button class="mobile-header-back-btn" id="mobile-header-back-btn" aria-label="Back to course outline">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button class="mobile-hamburger" id="mobile-hamburger" aria-label="Toggle sidebar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+
+                  <div class="mobile-brand">
+                    <img src="https://raw.githubusercontent.com/sabs-27/images/main/logo.png" alt="Grad Studio" class="brand-logo-img" style="height: 70px; width: auto; position: relative; top: 2px;">
+                        <div class="brand-text" style="margin-left: -10px;">
+                            <div class="brand-title"><span style="color: #f97316;">Grad</span>Studio</div>
+                      </div>
+                  </div>
+            </div>
+
+            <div class="mobile-header-right">
+                <button class="mobile-search-btn" onclick="openMobileSearch()" aria-label="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </button>
+                <button class="mobile-signin-btn" id="mobile-signin-btn" onclick="handleMobileSignIn()">Sign In</button>
+            </div>
+        </div>
+
+        <!-- MOBILE SEARCH OVERLAY -->
+        <div id="mobile-search-overlay" class="mobile-search-overlay hidden">
+            <div class="mobile-search-header">
+                <button class="mobile-search-back" onclick="closeMobileSearch()" aria-label="Close search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <input type="text" id="mobile-search-input" placeholder="Search courses, topics..." autocomplete="off">
+            </div>
+            <div class="mobile-search-results" id="mobile-search-results"></div>
+        </div>
+
+        <!-- CANVAS TOP BAR (Shared) -->
+        <div id="canvas-top-bar" class="canvas-top-bar">
+            <div class="canvas-left">
+                <span id="canvas-title" class="canvas-title">Course Name</span>
+            </div>
+            <div class="canvas-center">
+                <span id="canvas-step" class="canvas-step">Step 1 / 15</span>
+            </div>
+            <div class="canvas-right">
+                <button class="canvas-btn" onclick="toggleFullscreen()"><i data-lucide="minimize"
+                        width="18"></i></button>
+                <button class="canvas-btn exit-btn" onclick="exitCanvasMode()"><i data-lucide="x"
+                        width="20"></i></button>
+            </div>
+        </div>
+        <!-- Floating exit button for mobile fullscreen -->
+        <button class="canvas-floating-exit" onclick="exitCanvasMode()">&times;</button>
+
+        <!-- NEW DARK HEADER -->
+        <header class="main-header">
+            <div class="header-left">
+                <button class="header-hamburger" id="header-hamburger" onclick="toggleSidebar()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+                <div class="header-logo" onclick="switchProvider('home')">
+                    <img src="https://raw.githubusercontent.com/sabs-27/images/main/logo.png" alt="Grad Studio" style="height: 70px; width: auto; position: relative; top: 2px;">
+                    <span class="header-logo-text" style="margin-left: -17px;"><span style="color: #f97316;">Grad</span>Studio</span>
+                </div>
+                <nav class="header-nav">
+                    <a href="#" class="header-nav-link active" onclick="switchProvider('home'); return false;">Home</a>
+                    <a href="#" class="header-nav-link" onclick="showPage('about'); return false;">About</a>
+                    <div class="header-nav-dropdown">
+                        <a href="#" class="header-nav-link" onclick="return false;" id="content-nav-trigger">Content
+                            <span class="chevron">&#9662;</span></a>
+                        <div class="content-dropdown-panel" id="content-dropdown-panel">
+                            <div class="content-dropdown-panel-inner">
+                                <div class="content-dropdown-grid" id="content-dropdown-grid">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="header-search">
+                    <input type="text" placeholder="Search documentation..." id="header-search-input"
+                        autocomplete="off">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="header-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <div class="header-search-dropdown hidden" id="header-search-dropdown"></div>
+                </div>
+                <!-- Theme toggle removed -->
+                <button class="header-signin-btn" id="header-signin-btn" onclick="handleDesktopSignIn()">Sign in</button>
+            </div>
+        </header>
+
+        <div class="root-container">
+            <!-- LEFT SIDEBAR -->
+            <aside class="sidebar" id="main-sidebar">
+                <div class="sidebar-scroll-content">
+                    <!-- Greeting -->
+                    <div class="sidebar-greeting" id="sidebar-greeting">
+                        Hi, Guest
+                    </div>
+
+                    <!-- Search Box -->
+                    <div class="sidebar-search-box">
+                        <i data-lucide="search" width="16" height="16"></i>
+                        <input type="text" id="sidebar-search-input" placeholder="Search courses..." oninput="filterSidebarCourses(this.value)">
+                    </div>
+
+                    <ul class="sidebar-menu sidebar-menu-top">
+                        <li class="sidebar-item active" id="nav-home" onclick="switchProvider('home')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> <span class="sidebar-item-label">Home</span>
+                        </li>
+                        <li class="sidebar-item" id="nav-my-learnings" onclick="switchProvider('my-learnings')">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> <span class="sidebar-item-label">My Bookmarks</span>
+                        </li>
+                    </ul>
+
+                    <!-- DYNAMIC SIDEBAR CONTENT -->
+                    <div id="dynamic-sidebar-content">
+                        <div style="padding: 12px; color: var(--text-muted); font-size: 12px;">
+                            <i data-lucide="loader" class="spinning"></i> Loading navigation...
+                        </div>
+                    </div>
+                </div>
+
+            </aside>
+            <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+            <!-- MAIN CONTENT -->
+            <main class="main-content">
+                <!-- Loading overlay removed for instant page render -->
+                <!-- Old auth button removed - now in header -->
+
+                <!-- HOME VIEW -->
+                <div id="view-home" class="view-section">
+                    <!-- Old header removed - now using main-header -->
+
+
+
+                    <!-- HERO SECTION -->
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <span class="hero-kicker">GRAD STUDIO</span>
+                            <h1 class="hero-headline">
+                                <span class="desktop-text">Designed to make learning technical concepts<br class="desktop-br"> simple for beginners while also helping learners<br class="desktop-br"> refresh and strengthen their existing knowledge.</span><span class="mobile-text">Designed to make learning<br class="mobile-br"> technical concepts simple for<br class="mobile-br"> beginners while also helping<br class="mobile-br"> learners refresh and strengthen their existing knowledge.</span>
+                            </h1>
+                        </div>
+
+                        <div class="hero-image-wrapper">
+                            <img src="https://raw.githubusercontent.com/sabs-27/images/main/space3.png"
+                                alt="Cloud Learning Background" class="hero-bg-img">
+                            <div class="hero-bottom-transition"></div>
+                        </div>
+
+                        <div class="carousel-wrapper">
+                            <h2 class="carousel-header-text">Free Interactive Demos</h2>
+                            <div class="carousel-container" id="subject-carousel">
+                                <div style="display:flex;align-items:center;justify-content:center;width:100%;height:200px;color:var(--text-muted);">
+                                    <i data-lucide="loader" class="spinning"></i>&nbsp; Loading interactive demos...
+                                </div>
+                            </div>
+                            <button class="carousel-nav-btn nav-prev" onclick="scrollcarousel(-1)"
+                                aria-label="Previous">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <button class="carousel-nav-btn nav-next" onclick="scrollcarousel(1)" aria-label="Next">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- LOWER SECTION -->
+                    <div class="home-lower-section">
+                        <div class="promo-container">
+                            <div class="slider-wrapper-column">
+                                <div class="slider-glass-badge">Innovative Way To Learn</div>
+                                <div class="slider-box">
+                                    <button class="slider-arrow left" onclick="prevSlide()">
+                                        <i class="fa-solid fa-chevron-left"></i>
+                                    </button>
+                                    <img id="slider-img"
+                                        src="https://raw.githubusercontent.com/sabs-27/images/main/AWS1.jpg" alt="Slide"
+                                        class="slider-img" />
+                                    <button class="slider-arrow right" onclick="nextSlide()">
+                                        <i class="fa-solid fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <!-- ABOUT PAGE -->
+                    <div id="page-about" class="info-page hidden">
+                        <div class="info-page-content">
+                            <h1>About Grad Studio</h1>
+                            <p>Grad Studio is designed to make learning technical concepts simple for beginners while
+                                also helping learners refresh and strengthen their existing knowledge.</p>
+                            <p>The platform focuses on clear explanations and hands-on simulations so users can
+                                understand how things work without feeling overwhelmed. Each simulation is structured to
+                                guide learners step by step, making complex topics easier to grasp.</p>
+                            <p>Grad Studio is suitable for students starting their journey as well as professionals who
+                                want to revisit fundamentals, reinforce core concepts, and stay confident across
+                                different technologies.</p>
+                        </div>
+                    </div>
+
+                    <!-- CONTACT PAGE -->
+                    <div id="page-contact" class="info-page hidden">
+                        <div class="info-page-content">
+                            <h1>Contact</h1>
+                            <p>Have questions, feedback, or need support? Reach out to us.</p>
+                            <div class="contact-box">
+                                <p class="contact-label">Email us at:</p>
+                                <a href="/cdn-cgi/l/email-protection#dbb8b4b5afbab8af9bbca9babfa8afaebfb2b4f5b4a9bc" class="contact-email"><span class="__cf_email__" data-cfemail="34575b5a405557407453465550474041505d5b1a5b4653">[email&#160;protected]</span></a>
+                            </div>
+                            <p class="contact-response">We typically respond within 24-48 hours.</p>
+                        </div>
+                    </div>
+
+                    <!-- PRIVACY POLICY PAGE -->
+                    <div id="page-privacy" class="info-page hidden">
+                        <div class="info-page-content">
+                            <h1>Privacy Policy</h1>
+                            <p>Grad Studio respects your privacy.</p>
+                            <p>We collect only the information required to operate the platform, improve learning
+                                experience, and keep accounts secure.</p>
+                            <h2>Information we collect</h2>
+                            <ul>
+                                <li>Account details like name and email when you sign up or log in</li>
+                                <li>Usage data such as pages visited and features used</li>
+                                <li>Technical data like browser type and device information</li>
+                            </ul>
+                            <h2>How we use your data</h2>
+                            <ul>
+                                <li>To provide access to courses and simulations</li>
+                                <li>To improve platform performance and content quality</li>
+                                <li>To maintain security and prevent misuse</li>
+                            </ul>
+                            <p>We do not sell your personal data.</p>
+                            <h2>Cookies</h2>
+                            <p>We use cookies to keep you logged in, remember preferences, and understand how the
+                                platform is used.</p>
+                            <h2>Third-party services</h2>
+                            <p>We may use trusted third-party tools for authentication, analytics, and infrastructure.
+                                These services only receive data necessary to perform their function.</p>
+                            <h2>Contact</h2>
+                            <p>If you have questions about privacy, contact us at:<br><a href="/cdn-cgi/l/email-protection#14777b7a607577605473667570676061707d7b3a7b6673"><span class="__cf_email__" data-cfemail="d1b2bebfa5b0b2a591b6a3b0b5a2a5a4b5b8beffbea3b6">[email&#160;protected]</span></a></p>
+                        </div>
+                    </div>
+
+                    <!-- TERMS OF SERVICE PAGE -->
+                    <div id="page-terms" class="info-page hidden">
+                        <div class="info-page-content">
+                            <h1>Terms of Service</h1>
+                            <p>By using Grad Studio, you agree to these terms.</p>
+                            <h2>Platform use</h2>
+                            <ul>
+                                <li>Grad Studio is for learning and educational purposes only</li>
+                                <li>You must not misuse the platform or attempt to break security</li>
+                                <li>You are responsible for your account activity</li>
+                            </ul>
+                            <h2>Content</h2>
+                            <p>All content, simulations, and materials belong to Grad Studio unless stated otherwise.
+                                You may not copy, resell, or redistribute content without permission.</p>
+                            <h2>Availability</h2>
+                            <p>We aim to keep the platform available but do not guarantee uninterrupted service.</p>
+                            <h2>Changes</h2>
+                            <p>We may update these terms from time to time. Continued use means you accept the updated
+                                terms.</p>
+                        </div>
+                    </div>
+
+                    <!-- COOKIE POLICY PAGE -->
+                    <div id="page-cookie-policy" class="info-page hidden">
+                        <div class="info-page-content">
+                            <h1>Cookie Policy</h1>
+                            <p>Grad Studio uses cookies to ensure the platform works correctly and to improve user
+                                experience.</p>
+                            <h2>Types of cookies we use</h2>
+                            <ul>
+                                <li><strong>Essential cookies:</strong> Required for login, security, and core features
+                                </li>
+                                <li><strong>Analytics cookies:</strong> Help us understand how users interact with the
+                                    platform</li>
+                                <li><strong>Functional cookies:</strong> Remember preferences like theme or layout</li>
+                            </ul>
+                            <p>We do not use cookies for advertising or tracking across other websites.</p>
+                        </div>
+                    </div>
+
+                    <!-- COOKIE PREFERENCES PAGE -->
+                    <div id="page-cookie-preferences" class="info-page hidden">
+                        <div class="info-page-content">
+                            <h1>Cookie Preferences</h1>
+                            <p>You can control how cookies are used on Grad Studio.</p>
+                            <h2>Your choices</h2>
+                            <ul>
+                                <li><strong>Essential cookies:</strong> Always enabled (required for the site to
+                                    function)</li>
+                                <li><strong>Analytics cookies:</strong> Optional</li>
+                                <li><strong>Functional cookies:</strong> Optional</li>
+                            </ul>
+                            <p>Your selections are stored in your browser and can be changed anytime from the Cookie
+                                Preferences page.</p>
+                            <p>If you disable non-essential cookies, some features may work in a limited way.</p>
+                        </div>
+                    </div>
+
+                    <footer class="main-footer">
+                        <div class="footer-bar">
+                            <div class="footer-bar-left">
+                                <span class="footer-bar-label">COMPANY</span>
+                                <a href="#" class="footer-bar-link" onclick="showPage('about'); return false;">About</a>
+                                <a href="#" class="footer-bar-link"
+                                    onclick="showPage('contact'); return false;">Contact</a>
+                                <span class="footer-bar-label" style="margin-left: 24px;">LEGAL</span>
+                                <a href="#" class="footer-bar-link" onclick="showPage('privacy'); return false;">Privacy
+                                    Policy</a>
+                                <a href="#" class="footer-bar-link" onclick="showPage('terms'); return false;">Terms of
+                                    Service</a>
+                                <a href="#" class="footer-bar-link"
+                                    onclick="showPage('cookie-policy'); return false;">Cookie Policy</a>
+                                <a href="#" class="footer-bar-link"
+                                    onclick="showPage('cookie-preferences'); return false;">Cookie Preferences</a>
+                            </div>
+                            <div class="footer-bar-right">
+                                <span>&copy; 2026 Grad Studio. All rights reserved.</span>
+                            </div>
+                        </div>
+                    </footer>
+
+                </div><!-- END view-home -->
+
+                <!-- DYNAMIC COURSE VIEWS - Generated from API -->
+                <div id="dynamic-course-views">
+                    <!-- Course view sections created dynamically -->
+                </div>
+
+
+                <!-- AUTH MODAL -->
+                <div class="auth-modal-overlay" id="auth-modal">
+                    <div class="auth-modal" role="dialog" aria-modal="true">
+                        <div class="auth-modal-header">
+                            <div class="auth-modal-title" id="auth-modal-title">Welcome Back</div>
+                            <button class="auth-modal-close" onclick="closeAuthModal()">✕</button>
+                        </div>
+                        <div class="auth-tabs">
+                            <button class="auth-tab active" id="auth-tab-login"
+                                onclick="switchAuthMode('login')">Login</button>
+                            <button class="auth-tab" id="auth-tab-register"
+                                onclick="switchAuthMode('register')">Register</button>
+                        </div>
+                        <div class="auth-modal-body">
+                            <form class="auth-form" id="auth-form">
+                                <input type="text" id="auth-display-name" placeholder="Display name (optional)" />
+                                <input type="email" id="auth-email" placeholder="Email" required />
+                                <input type="password" id="auth-password" placeholder="Password" required />
+                                <input type="password" id="auth-confirm-password" placeholder="Confirm password" />
+                                <button type="submit" class="auth-primary" id="auth-submit">Login</button>
+                            </form>
+                            <div class="auth-divider">or</div>
+                            <button class="auth-btn auth-google" id="google-login-btn" onclick="triggerGoogleLogin()">
+                                <svg viewBox="0 0 24 24" width="24" height="24" xmlns="http://www.w3.org/2000/svg">
+                                    <g transform="matrix(1, 0, 0, 1, 27.009001, -39.238998)">
+                                        <path fill="#4285F4"
+                                            d="M -3.264 51.509 C -3.264 50.719 -3.334 49.969 -3.454 49.239 L -14.754 49.239 L -14.754 53.749 L -8.284 53.749 C -8.574 55.229 -9.424 56.479 -10.684 57.329 L -10.684 60.329 L -6.824 60.329 C -4.564 58.239 -3.264 55.159 -3.264 51.509 Z" />
+                                        <path fill="#34A853"
+                                            d="M -14.754 63.239 C -11.514 63.239 -8.804 62.159 -6.824 60.329 L -10.684 57.329 C -11.764 58.049 -13.134 58.489 -14.754 58.489 C -17.884 58.489 -20.534 56.379 -21.484 53.529 L -25.464 53.529 L -25.464 56.619 C -23.494 60.539 -19.444 63.239 -14.754 63.239 Z" />
+                                        <path fill="#FBBC05"
+                                            d="M -21.484 53.529 C -21.734 52.809 -21.864 52.039 -21.864 51.239 C -21.864 50.439 -21.734 49.669 -21.484 48.949 L -21.484 45.859 L -25.464 45.859 C -26.284 47.479 -26.754 49.299 -26.754 51.239 C -26.754 53.179 -26.284 54.999 -25.464 56.619 L -21.484 53.529 Z" />
+                                        <path fill="#EA4335"
+                                            d="M -14.754 43.989 C -12.984 43.989 -11.384 44.599 -10.134 45.789 L -6.734 42.389 C -8.804 40.459 -11.514 39.239 -14.754 39.239 C -19.444 39.239 -23.494 41.939 -25.464 45.859 L -21.484 48.949 C -20.534 46.099 -17.884 43.989 -14.754 43.989 Z" />
+                                    </g>
+                                </svg>
+                                <span>Continue with Google</span>
+                            </button>
+                            <div class="auth-footer" id="auth-footer">New here? <a href="#"
+                                    onclick="switchAuthMode('register')">Register</a></div>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+    </div> <!-- End of desktop-app-container -->
+
+
+
+
+    <!-- Main application JS - deferred -->
+    <script src="app.v20260218c.js" defer></script>
+
+    <!-- Google Auth - async -->
+    <script src="https://accounts.google.com/gsi/client" async defer onload="initializeGoogleAuth()"></script>
+
+    <!-- Simulation protection - deferred -->
+    <script src="protection.js" defer></script>
+</body>
+</html>
